@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USER GUIDE SISTEM ERP ASIANTEX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .sidebar-link { 
+            transition: all 0.2s ease; 
+            border-left: 3px solid transparent; 
+            cursor: pointer; 
+            font-weight: 500;
+        }
+
+        .sidebar-link.active { 
+            background-color: #f8fafc; 
+            color: #1e40af; 
+            border-left-color: #1e40af; 
+            font-weight: 800; 
+        }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.6s ease-out; }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        .step-card { 
+            background: white; 
+            padding: 2.5rem; 
+            border-radius: 1.5rem; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+            margin-bottom: 3rem; 
+            border: 1px solid #f1f5f9; 
+        }
+
+        .important-note { 
+            background: #fffbeb; 
+            border-left: 6px solid #f59e0b; 
+            padding: 1.5rem; 
+            border-radius: 0.75rem; 
+            margin: 1.5rem 0; 
+        }
+
+        .badge-step { 
+            background: #1e40af; 
+            color: white; 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-size: 11px; 
+            font-weight: 800; 
+            margin-bottom: 20px; 
+            display: inline-block; 
+            text-transform: uppercase;
+        }
+
+        code { 
+            background: #eff6ff; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            font-family: monospace; 
+            font-weight: 700; 
+            color: #1e40af; 
+        }
+
+        .nav-path {
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .step-item { 
+            display: flex; 
+            align-items: flex-start; 
+            margin-bottom: 1rem; 
+            line-height: 1.6;
+        }
+
+        .step-number { 
+            background: #1e40af; 
+            color: white; 
+            width: 24px; 
+            height: 24px; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            font-size: 12px; 
+            font-weight: 800; 
+            margin-right: 12px; 
+            flex-shrink: 0; 
+            margin-top: 2px;
+        }
+
+        .sub-step-box {
+            margin-left: 2.25rem;
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .sub-step-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="lg:hidden bg-slate-900 text-white p-5 flex justify-between items-center sticky top-0 z-50 shadow-2xl">
+        <h1 class="font-black tracking-tighter text-xl uppercase">Asiantex ERP</h1>
+        <button id="menuToggle" class="p-2"><i class="fas fa-bars text-2xl"></i></button>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 bg-white w-80 border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-40 lg:sticky lg:top-0 lg:h-screen overflow-y-auto">
+            <div class="p-8">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="bg-blue-600 p-3 rounded-xl text-white">
+                        <i class="fas fa-industry text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-black text-slate-900 leading-none text-lg">ASIANTEX</h2>
+                        <p class="text-[9px] text-blue-600 font-bold tracking-widest uppercase mt-1">Sistem ERP Guide</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-1">
+                    <p class="sidebar-title">Utama</p>
+                    <a onclick="showSection('intro')" class="sidebar-link active flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-home w-5 text-slate-400"></i> <span>Beranda</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">1. Purchasing</p>
+                    <a onclick="showSection('purchase-a')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-shopping-bag w-5 text-emerald-500"></i> <span>A. PO Beli / Restock</span>
+                    </a>
+                    <a onclick="showSection('purchase-b')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-sync w-5 text-emerald-500"></i> <span>B. PO Maklon</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">2. Manufacturing</p>
+                    <a onclick="showSection('manufacturing')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-tools w-5 text-purple-500"></i> <span>Pembuatan MO</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">3. Sales</p>
+                    <a onclick="showSection('sales')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-chart-line w-5 text-blue-500"></i> <span>Proses Penjualan</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">4. Inventory</p>
+                    <a onclick="showSection('inv-a')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-boxes w-5 text-orange-500"></i> <span>A. Replenishment</span>
+                    </a>
+                    <a onclick="showSection('inv-b')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-truck w-5 text-orange-500"></i> <span>B. Pengiriman Pabrik</span>
+                    </a>
+                    <a onclick="showSection('inv-c')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-clipboard-list w-5 text-orange-500"></i> <span>C. Scrap & Adjustment</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">5. Accounting & Security</p>
+                    <a onclick="showSection('security')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-user-shield w-5 text-indigo-500"></i> <span>Ganti Password</span>
+                    </a>
+
+                    <p class="sidebar-title mt-8">Lainnya</p>
+                    <a onclick="showSection('filter')" class="sidebar-link flex items-center gap-4 px-5 py-3 rounded-xl text-sm hover:bg-slate-50">
+                        <i class="fas fa-filter w-5 text-slate-400"></i> <span>Filter & Pencarian</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-h-screen">
+            <div class="max-w-4xl mx-auto p-8 lg:p-16">
+                
+                <!-- Section: Intro -->
+                <div id="intro" class="content-section active">
+                    <div class="text-center mb-16">
+                        <h1 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">USER GUIDE SISTEM ERP ASIANTEX</h1>
+                        <p class="text-slate-500 text-lg">Dokumen internal untuk panduan operasional penggunaan sistem ERP.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div onclick="showSection('purchase-a')" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <i class="fas fa-shopping-cart text-emerald-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-xl mb-2">Purchasing</h3>
+                            <p class="text-slate-500 text-sm">Pembuatan PO, Beli Barang, dan Proses Maklon.</p>
+                        </div>
+                        <div onclick="showSection('manufacturing')" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <i class="fas fa-industry text-purple-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-xl mb-2">Manufacturing</h3>
+                            <p class="text-slate-500 text-sm">Pembuatan MO (Manufacturing Order) dan Produksi.</p>
+                        </div>
+                        <div onclick="showSection('sales')" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <i class="fas fa-tag text-blue-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-xl mb-2">Sales</h3>
+                            <p class="text-slate-500 text-sm">Penjualan, Pengiriman, dan Penagihan ke Customer.</p>
+                        </div>
+                        <div onclick="showSection('inv-a')" class="p-8 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                            <i class="fas fa-warehouse text-orange-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-xl mb-2">Inventory</h3>
+                            <p class="text-slate-500 text-sm">Replenishment, Scrap, dan Koreksi Stok Fisik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.A Purchasing PO -->
+                <div id="purchase-a" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">1. PROSES PURCHASING (PEMBELIAN)</h2>
+                    <h3 class="text-xl font-bold text-emerald-600 mb-8">A. Pembuatan PO untuk Beli / Restock Barang</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Purchase</code> &rarr; <code>Orders</code> &rarr; <code>Purchase Orders</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Klik <strong>New</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Pilih <strong>Vendor</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p>Isikan <strong>Vendor Reference</strong> jika ada (misal: nomor surat jalan vendor).</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Pilih Barang (2 Opsi):</p></div>
+                            
+                            <div class="sub-step-box bg-slate-50 border-slate-200">
+                                <div class="sub-step-item">
+                                    <i class="fas fa-plus-circle text-emerald-500"></i>
+                                    <p><strong>Klik Add a product</strong> : Ketik nama item secara manual.</p>
+                                </div>
+                                <div class="sub-step-item">
+                                    <i class="fas fa-book-open text-emerald-500"></i>
+                                    <p><strong>Klik Catalog</strong> : Pilih barang, isi quantity, lalu klik Back to Quotation.</p>
+                                </div>
+                            </div>
+
+                            <div class="step-item"><span class="step-number">5</span><p>Klik <strong>Confirm Order</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">6</span><p><strong>Penerimaan Barang</strong> : Jika barang sudah diterima secara fisik, klik tombol <strong>Receive Product</strong> atau klik icon <strong>Receipt</strong> (kotak di tengah atas).</p></div>
+                            <div class="step-item"><span class="step-number">7</span><p>Klik <strong>Validate</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">8</span><p>Klik nomor PO di kiri atas untuk kembali ke halaman utama PO.</p></div>
+                            <div class="step-item"><span class="step-number">9</span><p><strong>Pembuatan Tagihan</strong> :</p></div>
+                            
+                            <div class="sub-step-box bg-emerald-50 border-emerald-100 text-emerald-900">
+                                <div class="sub-step-item"><i class="fas fa-file-invoice-dollar"></i> <span>Klik <strong>Create Bill</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-calendar-alt"></i> <span>Isikan <strong>Bill Date</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-check-double"></i> <span>Klik <strong>Confirm</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-credit-card"></i> <span><strong>Pembayaran</strong> : Jika sudah dibayar, klik <strong>Pay</strong> &rarr; <strong>Create Payment</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-print"></i> <span><strong>Cetak</strong> : Jika ingin cetak Bill, klik <strong>Print</strong>.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.B Purchasing Maklon -->
+                <div id="purchase-b" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">1. PROSES PURCHASING (PEMBELIAN)</h2>
+                    <h3 class="text-xl font-bold text-emerald-600 mb-8">B. Pembuatan PO untuk Maklon (Pemesanan Kain)</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Purchase</code> &rarr; <code>Orders</code> &rarr; <code>Purchase Orders</code> &rarr; <code>New</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Pilih Vendor: <strong>Setia Busanatex</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Isikan <strong>Vendor Reference</strong> (referensi surat jalan, dll).</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p>Pilih barang <strong>KAIN GREY</strong> (via <strong>Add a product</strong> atau <strong>Catalog</strong>).</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Klik <strong>Confirm Order</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">5</span><p><strong>Kirim Bahan ke Maklon</strong> : Klik <strong>Resupply</strong> (box di tengah atas) saat kain grey dikirim dari toko ke pabrik.</p></div>
+                            <div class="step-item"><span class="step-number">6</span><p>Klik <strong>Validate</strong> setelah barang dikirim.</p></div>
+                            <div class="step-item"><span class="step-number">7</span><p><strong>Terima Hasil Maklon</strong> : Saat pabrik mengirim kembali kain celup, klik <strong>Receive Product</strong> / <strong>Receipt</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">8</span><p>Klik <strong>Validate</strong> jika barang sudah diterima.</p></div>
+                            <div class="step-item"><span class="step-number">9</span><p><strong>Input Biaya Jasa</strong> : Untuk menambahkan biaya jasa celup dan chemical:</p></div>
+                            
+                            <div class="sub-step-box bg-slate-50 border-slate-200">
+                                <div class="sub-step-item"><i class="fas fa-layer-group text-slate-400"></i> <span>Pilih barang <strong>JASA CELUP & CHEMICAL WARNA</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-dollar-sign text-slate-400"></i> <span>Isikan <strong>Quantity</strong> dan <strong>Unit Price</strong> sesuai biaya yang muncul.</span></div>
+                            </div>
+                            
+                            <div class="step-item"><span class="step-number">10</span><p>Lanjutkan proses <strong>Create Bill</strong>, <strong>Confirm</strong>, dan <strong>Pay</strong> sesuai prosedur standar.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Manufacturing -->
+                <div id="manufacturing" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">2. PROSES MANUFACTURING (PRODUKSI)</h2>
+                    <h3 class="text-xl font-bold text-purple-600 mb-8">Pembuatan Manufacturing Order (MO)</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Manufacturing</code> &rarr; <code>Operations</code> &rarr; <code>Manufacturing Orders</code> &rarr; <code>New</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Pilih produk yang akan dibuat pada kolom <strong>Product</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Isikan <strong>Quantity</strong> (jumlah yang akan diproduksi).</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p>Pastikan <strong>Bill Of Material (BoM)</strong> terisi otomatis sesuai tipe produk.</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Klik <strong>Confirm</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">5</span><p><strong>Cek Stok Bahan</strong> :</p></div>
+                            
+                            <div class="sub-step-box bg-purple-50 border-purple-100 text-purple-900">
+                                <div class="sub-step-item"><i class="fas fa-check-circle"></i> <span>Pastikan <strong>Component Status</strong> bernilai <strong>Available</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-search-minus"></i> <span>Jika <strong>Not Available</strong>, cek bagian <strong>Forecast Component</strong> untuk melihat item apa yang kurang.</span></div>
+                            </div>
+
+                            <div class="step-item"><span class="step-number">6</span><p><strong>Input Kode Produksi</strong> : Pada kolom <strong>Lot/Serial Number</strong>, masukkan kode produksi. Klik <strong>Create</strong> jika kode belum tersedia.</p></div>
+                            <div class="step-item"><span class="step-number">7</span><p><strong>Eksekusi</strong> : Klik <strong>Produce All</strong> untuk memulai produksi.</p></div>
+                            
+                            <div class="important-note">
+                                <p class="text-amber-900"><strong>Catatan</strong>: Produce All tetap bisa diklik meski stok komponen tidak tersedia di sistem, namun stok akan menjadi minus.</p>
+                            </div>
+
+                            <div class="step-item"><span class="step-number">8</span><p><strong>Cetak Label</strong> :</p></div>
+                            
+                            <div class="sub-step-box bg-slate-50 border-slate-200">
+                                <div class="sub-step-item"><i class="fas fa-qrcode text-indigo-500"></i> <span><strong>Opsi 1</strong> : Di dalam halaman MO, klik logo <strong>Gear</strong> (kiri atas) &rarr; <strong>Print</strong> &rarr; <strong>Label with QR Code</strong>.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-list-check text-indigo-500"></i> <span><strong>Opsi 2</strong> : Di daftar list MO, centang nomor MO &rarr; klik <strong>Print</strong> (tengah atas) &rarr; <strong>Label with QR Code</strong>.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Sales -->
+                <div id="sales" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">3. PROSES SALES (PENJUALAN)</h2>
+                    <h3 class="text-xl font-bold text-blue-600 mb-8">Pembuatan Order Penjualan</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Sales</code> &rarr; <code>Orders</code> &rarr; <code>Orders</code> &rarr; <code>New</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Pilih <strong>Customer</strong> (Klik <strong>Create</strong> jika customer baru).</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Pilih <strong>Pricelist</strong> (Harga akan mengikuti lokasi stok yang dipilih: Toko atau Pabrik).</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p><strong>Input Barang</strong> : Klik <strong>Catalog</strong> &rarr; Pilih produk/variant &rarr; Isi <strong>Quantity</strong> &rarr; Klik <strong>Back to Quotation</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Klik <strong>Confirm</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">5</span><p><strong>Penanganan Stok Kurang</strong> : Jika stok tidak mencukupi, akan muncul box konfirmasi:</p></div>
+                            
+                            <div class="sub-step-box bg-blue-50 border-blue-100 text-blue-900">
+                                <div class="sub-step-item"><i class="fas fa-times-circle text-rose-500"></i> <span><strong>Opsi A (Close)</strong> : Edit quantity atau hapus item dari order lines, lalu klik Confirm kembali.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-forward text-blue-500"></i> <span><strong>Opsi B (Confirm with Availably Items Only)</strong> : Lanjutkan transaksi hanya untuk barang yang tersedia. Sistem akan membuat SO baru (backorder) untuk sisa barang yang kurang.</span></div>
+                            </div>
+
+                            <div class="step-item"><span class="step-number">6</span><p><strong>Pengiriman</strong> : Klik <strong>Delivery</strong> (tengah atas) &rarr; Klik <strong>Validate</strong> saat barang siap kirim.</p></div>
+                            <div class="step-item"><span class="step-number">7</span><p><strong>Cetak</strong> : Print surat jalan / packing list jika dibutuhkan.</p></div>
+                            <div class="step-item"><span class="step-number">8</span><p><strong>Invoice</strong> : Klik <strong>Create Invoice</strong> &rarr; Pilih <strong>Regular Invoice</strong> &rarr; Klik <strong>Create Invoice</strong> &rarr; <strong>Confirm</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">9</span><p><strong>Pembayaran</strong> : Jika sudah dibayar, klik <strong>Pay</strong> &rarr; <strong>Create Payment</strong>.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.A Inventory Replenishment -->
+                <div id="inv-a" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">4. PROSES INVENTORY (GUDANG)</h2>
+                    <h3 class="text-xl font-bold text-orange-600 mb-8">A. Replenishment (Restock Toko dari Pabrik)</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Inventory</code> &rarr; <code>Operations</code> &rarr; <code>Replenishment</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Cari produk/variant yang ingin di-restock.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p><strong>Perhatikan Kolom</strong> :</p></div>
+                            
+                            <div class="sub-step-box bg-orange-50 border-orange-100 text-orange-900">
+                                <div class="sub-step-item"><i class="fas fa-box"></i> <span><strong>On Hand</strong> : Stok fisik saat ini.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-chart-line"></i> <span><strong>Forecast</strong> : Proyeksi stok setelah dikurangi order penjualan.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-arrows-up-down"></i> <span><strong>Min & Max</strong> : Batas minimal & maksimal stok di toko.</span></div>
+                                <div class="sub-step-item"><i class="fas fa-shopping-cart"></i> <span><strong>To Order</strong> : Jumlah yang akan dipesan (default: selisih Max - On Hand).</span></div>
+                            </div>
+
+                            <div class="step-item"><span class="step-number">3</span><p>Isi/edit jumlah di kolom <strong>To Order</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Centang barang yang dipilih, lalu klik <strong>Replenish</strong> (tengah atas) &rarr; <strong>Order</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">5</span><p><strong>Penerimaan di Toko</strong> : Saat barang sampai, buka <code>Inventory</code> &rarr; <code>Operations</code> &rarr; <code>Receipts</code> &rarr; Cari dokumen terkait &rarr; Klik <strong>Validate</strong>.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.B Inventory Delivery -->
+                <div id="inv-b" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">4. PROSES INVENTORY (GUDANG)</h2>
+                    <h3 class="text-xl font-bold text-orange-600 mb-8">B. Pengiriman Pabrik ke Toko</h3>
+                    
+                    <div class="step-card">
+                        <div class="nav-path font-bold">
+                            Navigasi : Klik <code>Inventory</code> &rarr; <code>Operations</code> &rarr; <code>Delivery</code>.
+                        </div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Cari dokumen pengiriman yang sesuai &rarr; Klik <strong>Validate</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Print surat jalan dan infokan kepada pihak toko.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.C Inventory Scrap & Adjustment -->
+                <div id="inv-c" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">4. PROSES INVENTORY (GUDANG)</h2>
+                    <h3 class="text-xl font-bold text-orange-600 mb-8">C. Scrap & Inventory Adjustment</h3>
+                    
+                    <div class="step-card">
+                        <h4 class="font-bold text-slate-800 mb-4 underline">Scrap (Mengeluarkan Barang Rusak/Dipakai) :</h4>
+                        <div class="space-y-3 mb-8">
+                            <div class="step-item"><span class="step-number">1</span><p>Klik <code>Inventory</code> &rarr; <code>Operations</code> &rarr; <code>Scrap</code> &rarr; <code>New</code>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Pilih Produk & Qty &rarr; Pilih <strong>Scrap Location</strong> : <code>Virtual Locations/Internal Use</code>.</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p>Isi <strong>Scrap Reason</strong> &rarr; Klik <strong>Validate</strong>.</p></div>
+                        </div>
+
+                        <h4 class="font-bold text-slate-800 mb-4 underline">Inventory Adjustment (Koreksi Stok Manual) :</h4>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number">1</span><p>Klik <code>Inventory</code> &rarr; <code>Operations</code> &rarr; <code>Physical Inventory</code> &rarr; <code>New</code>.</p></div>
+                            <div class="step-item"><span class="step-number">2</span><p>Isi <strong>Location</strong>, <strong>Product</strong>, dan <strong>Lot/Serial Number</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">3</span><p>Masukkan jumlah fisik sebenarnya di kolom <strong>Counted Quantity</strong>.</p></div>
+                            <div class="step-item"><span class="step-number">4</span><p>Klik <strong>Apply All</strong> dan isi <strong>Inventory Reason</strong>.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Security -->
+                <div id="security" class="content-section">
+                    <h2 class="text-3xl font-black text-slate-900 mb-2">5. ACCOUNTING & SECURITY</h2>
+                    <h3 class="text-xl font-bold text-indigo-600 mb-8">A. Ganti Password</h3>
+                    
+                    <div class="step-card bg-slate-900 text-white border-0">
+                        <div class="badge-step bg-blue-600 mb-6">KEAMANAN</div>
+                        <div class="space-y-3">
+                            <div class="step-item"><span class="step-number bg-white text-slate-900">1</span><p>Klik logo <strong>Profile</strong> (kanan atas) &rarr; <strong>Preferences</strong>.</p></div>
+                            <div class="step-item"><span class="step-number bg-white text-slate-900">2</span><p>Klik tab <strong>Account Security</strong>.</p></div>
+                            <div class="step-item"><span class="step-number bg-white text-slate-900">3</span><p>Klik <strong>Change Password</strong>.</p></div>
+                            <div class="step-item"><span class="step-number bg-white text-slate-900">4</span><p>Masukkan password saat ini, lalu masukkan password baru &rarr; <strong>Change Password</strong>.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div id="filter" class="content-section">
+                    <h1 class="text-4xl font-black text-slate-900 mb-10 tracking-tight">Filter & Pencarian</h1>
+                    <div class="step-card bg-indigo-50 border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 text-lg mb-4">Tips Pencarian Efektif</h3>
+                        <p class="text-indigo-800 mb-6">Gunakan kotak pencarian di bagian atas setiap modul untuk menemukan dokumen dengan cepat.</p>
+                        <ul class="space-y-3 text-indigo-900">
+                            <li class="flex items-center gap-3"><i class="fas fa-search text-indigo-400"></i> Ketik nomor dokumen (PO/SO/MO) untuk akses langsung.</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-user text-indigo-400"></i> Ketik nama vendor atau customer untuk memfilter list.</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-filter text-indigo-400"></i> Gunakan tombol "Filters" untuk melihat dokumen yang "Waiting" atau "To Invoice".</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="mt-20 border-t border-slate-200 p-12 text-center text-slate-400 text-[10px] font-bold tracking-[0.2em] uppercase">
+                Dokumen ini bersifat internal untuk penggunaan sistem ERP Asiantex.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const target = document.getElementById(id);
+            if(target) target.classList.add('active');
+            
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = Array.from(document.querySelectorAll('.sidebar-link')).find(link => {
+                const attr = link.getAttribute('onclick');
+                return attr && attr.includes(`'${id}'`);
+            });
+            if(activeLink) activeLink.classList.add('active');
+
+            window.scrollTo(0, 0);
+            
+            if(window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+        }
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+
+        window.onload = () => {
+            window.scrollTo(0, 0);
+        };
+    </script>
+</body>
+</html>
